@@ -1,203 +1,110 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="ja">
 <head>
-
-    <title>きりちにのあげもの</title>
-    <meta charset="UTF-8">
-
-    <style>
-        body {
-            background-image: url(openmouth.png);
-            background-size: cover;
-            background-color: rgba(255, 249, 223, 0.8);
-            background-blend-mode: lighten;
-        }
-
-        #title {
-            text-align: center;
-            color: rgb(255, 153, 0);
-            font-size: 15px;
-        }
-
-        #preface {
-            text-align: center;
-        }
-
-        .buttonTwitter a {
-            display: block;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0.5em 1em;
-            width: 30%;
-            color: rgb(255, 255, 255);
-            font-size: 20px;
-            font-weight: 700;
-            background-color: #55acee;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .buttonTwitter a:hover {
-            background-color: #9dccf0;
-        }
-
-        .buttonHatena a {
-            display: block;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0.5em 1em;
-            width: 30%;
-            color: rgb(255, 255, 255);
-            font-size: 20px;
-            font-weight: 700;
-            background-color: #333333;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .buttonHatena a:hover {
-            background-color: #9c9c9c;
-        }
-
-        .buttonPixiv a {
-            display: block;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0.5em 1em;
-            width: 30%;
-            color: rgb(255, 255, 255);
-            font-size: 20px;
-            font-weight: 700;
-            background-color: #ff7ec2;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .buttonPixiv a:hover {
-            background-color: #ffd0f9;
-        }
-        
-        .buttonOMbot a {
-            display: block;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0.5em 1em;
-            width: 30%;
-            color: rgb(255, 255, 255);
-            font-size: 20px;
-            font-weight: 700;
-            background-color: #ffb433;
-            transition: 0.3s;
-            text-decoration: none;
-        }
-
-        .buttonOMbot a:hover {
-            background-color: #ffdda3;
-        }
-
-        .kuri {
-            position: relative;
-            text-align: center;
-        }
-
-        .kuri p {
-            font-size: 40px;
-            color: rgb(156, 57, 0);
-            background-color: rgba(255, 255, 255, 0.384);
-            position: absolute;
-            text-align: center;
-            top: 50%;
-            left: 50%;
-            -ms-transform: translate(-50%, -50%);
-            -webkit-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-            margin: 0;
-            padding: 0;
-        }
-        
-        .skeb {
-            position: relative;
-            text-align: center;
-        }
-
-        .skeb p {
-            font-size: 36px;
-            color: rgb(156, 57, 0);
-            background-color: rgba(255, 255, 255, 0.384);
-            position: absolute;
-            text-align: center;
-            top: 85%;
-            left: 50%;
-            -ms-transform: translate(-50%, -50%);
-            -webkit-transform: translate(-50%, -50%);
-            transform: translate(-50%, -50%);
-            margin: 0;
-            padding: 0;
-        }
-    </style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050609">
+  <title>きりちにのホームページ</title>
+  <link rel="preconnect" href="https://api.rss2json.com">
+  <script>
+    window.latestBlogTitleRequest = fetch(
+      "https://api.rss2json.com/v1/api.json?rss_url=" +
+      encodeURIComponent("https://kiritiny.hatenablog.com/rss"),
+      { cache: "no-store" }
+    )
+      .then((response) => response.ok ? response.json() : null)
+      .then((feed) => feed?.status === "ok" ? feed.items?.[0]?.title?.trim() ?? null : null)
+      .catch(() => null);
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="skeb-manifest.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="JihaiMahjong.js" defer></script>
 </head>
-
 <body>
+  <main class="site-page">
+      <header class="site-header">
+        <a class="mascot-link" href="memo.html" target="_blank" rel="noopener noreferrer" aria-label="メモ帳へ">🫪</a>
+        <div class="brand">
+          <h1>きりちにの<br class="mobile-break">ホームページ</h1>
+          <p class="brand-subtitle">2ターン目の開始時、14ブロックを得る。</p>
+        </div>
+        <div class="counter" aria-label="アクセスカウンターの仮表示">
+          <span class="counter-label">ACCESS COUNTER</span>
+          <strong>000000</strong>
+        </div>
+      </header>
 
-    <div id="title">
-        <h1>きりちにのあげもの</h1>
-    </div>
+      <div class="latest-update-bar" aria-label="最新の日記更新">
+        <span>★日記更新★　<span id="latest-blog-title">1965. 一転、元気に</span></span>
+      </div>
+      <script>
+        (() => {
+          const titleElement = document.getElementById("latest-blog-title");
+          const cacheKey = "kiritiny.latestBlogTitle";
+          try {
+            const cachedTitle = localStorage.getItem(cacheKey);
+            if (cachedTitle) titleElement.textContent = cachedTitle;
+          } catch {}
 
-    <div id="preface">
-        <p>きりちにの製作物置き場です。</p>
-        <p>各サイトのリンクはこちら↓</p>
-    </div>
+          window.latestBlogTitleRequest.then((title) => {
+            if (!title) return;
+            titleElement.textContent = title;
+            try { localStorage.setItem(cacheKey, title); } catch {}
+          });
+        })();
+      </script>
 
-    <p></p>
-    <div class="buttonTwitter">
-        <a href="https://twitter.com/TinyKiritiny" target="_blank">Twitter</a>
-    </div>
+      <div class="home-grid">
+        <section class="illustration-panel" aria-label="Skebのイラスト">
+          <a class="illustration-link" href="https://skeb.jp/@TinyKiritiny" target="_blank" rel="noopener noreferrer" aria-label="Skebのページへ">
+            <div class="illustration-frame">
+              <img class="random-illustration" id="random-skeb-illustration" alt="Skebのイラスト">
+              <img class="illustration-color-layer" alt="" aria-hidden="true">
+              <img class="illustration-glitch-layer" alt="" aria-hidden="true">
+            </div>
+          </a>
+        </section>
 
-    <p></p>
-    <div class="buttonHatena">
-        <a href="https://t.co/yNfV3qMDGa?amp=1" target="_blank">はてなブログ（日記）</a>
-    </div>
+        <div class="link-panel">
+          <nav class="link-list primary-link-list" aria-label="メインコンテンツ">
+            <a class="link-button primary-link white rainbow-glow" href="https://kiritiny.hatenablog.com/" target="_blank" rel="noopener noreferrer">
+              <span class="link-copy">
+                <strong class="diary-title">
+                  <span>きりちにっき</span><span class="diary-glitch" aria-hidden="true">きりちにっき</span>
+                </strong>
+              </span><span class="link-arrow" aria-hidden="true">▶</span>
+            </a>
+            <a class="link-button primary-link cyan" href="https://www.pixiv.net/users/80445733/novels" target="_blank" rel="noopener noreferrer">
+              <span class="link-copy"><strong>Pixiv（SS）</strong></span><span class="link-arrow" aria-hidden="true">▶</span>
+            </a>
+          </nav>
+          <section class="jihai-mahjong" aria-label="自摸結果">
+            <div class="jihai-hand-row" id="jihai-hand" role="group" aria-label="配牌"></div>
+            <p class="jihai-result-row" id="jihai-result" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
 
-    <p></p>
-    <div class="buttonPixiv">
-        <a href="https://www.pixiv.net/users/80445733/novels" target="_blank">Pixiv（SS）</a>
-    </div>
-    
-    <div id="preface">
-        <p>Discordのbot(放置中)↓</p>
-    </div>
-
-    <p></p>
-    <div class="buttonOMbot">
-        <a href="https://t.co/Pqbxhs9DM8?amp=1" target="_blank">OPENMOUTH bot</a>
-    </div>
-
-    <p></p>
-    <div class="skeb">
-        <a href="skeb.html">
-            <img src="skeb_banner.png" width="200" alt="ギャラリー" />
+      <nav class="secondary-links" aria-label="動画・お知らせリンク">
+        <a class="link-button small-link twitcasting-blue" href="https://twitcasting.tv/tinykiritiny/archive/" target="_blank" rel="noopener noreferrer">
+          <span class="link-copy"><strong>ツイキャス</strong></span><span class="link-arrow" aria-hidden="true">▶</span>
         </a>
-        <p>
-            <a href="skeb.html">ギャラリー</a>
-        </p>
-    </div>
-
-    <div class="kuri">
-        <a href="kuri.html">
-            <img src="kuri.jpg" width="200" alt="どんぐり" />
+        <a class="link-button small-link red" href="https://www.youtube.com/@%E3%81%8D%E3%82%8A%E3%81%A1%E3%81%AB" target="_blank" rel="noopener noreferrer">
+          <span class="link-copy"><strong>YouTube</strong></span><span class="link-arrow" aria-hidden="true">▶</span>
         </a>
-        <p>
-            <a href="kuri.html">栗が……</a>
-        </p>
-    </div>
-    
-    
-    <p>
-        <a href="memo.html">ﾐﾓ😮</a>
-    </p>
-    
+        <a class="link-button small-link gray" href="https://www.nicovideo.jp/user/89585410" target="_blank" rel="noopener noreferrer">
+          <span class="link-copy"><strong>niconico</strong></span><span class="link-arrow" aria-hidden="true">▶</span>
+        </a>
+        <a class="link-button small-link cyan" href="https://x.com/TinyKiritiny" target="_blank" rel="noopener noreferrer">
+          <span class="link-copy"><strong>Twitter</strong></span><span class="link-arrow" aria-hidden="true">▶</span>
+        </a>
+      </nav>
+
+      <footer class="site-footer">
+        <p>このページはHTMLとCSSでできています。</p>
+        <p>© きりちに</p>
+      </footer>
+  </main>
 </body>
-
 </html>
