@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="skeb-manifest.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="access-counter.js" defer></script>
   <script src="JihaiMahjong.js" defer></script>
 </head>
 <body>
@@ -29,9 +30,9 @@
           <h1>きりちにの<br class="mobile-break">ホームページ</h1>
           <p class="brand-subtitle">2ターン目の開始時、14ブロックを得る。</p>
         </div>
-        <div class="counter" aria-label="アクセスカウンターの仮表示">
+        <div class="counter">
           <span class="counter-label">ACCESS COUNTER</span>
-          <strong>000000</strong>
+          <strong id="access-count" aria-live="polite" aria-label="通算読み込み回数を取得中">------</strong>
         </div>
       </header>
 

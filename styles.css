@@ -63,6 +63,7 @@ a { color: inherit; }
 
 .counter {
   display: grid;
+  min-width: 0;
   gap: 4px;
   padding: 8px;
   border: 3px ridge #b8c6e1;
@@ -77,11 +78,14 @@ a { color: inherit; }
 }
 
 .counter strong {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
   padding: 3px;
   border: 2px inset #7fa3d1;
   background: #06070b;
   color: #e9f6ff;
-  font: 1.35rem "Courier New", monospace;
+  font: var(--counter-font-size, 1.35rem) "Courier New", monospace;
   letter-spacing: .13em;
 }
 
