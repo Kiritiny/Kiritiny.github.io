@@ -230,7 +230,10 @@ a { color: inherit; }
   border-width: 5px;
   border-radius: 20px;
 }
+.primary-link.rainbow-glow { min-height: 100.8px; }
+.primary-link.compact-primary-link { min-height: 75.6px; }
 .primary-link .link-copy strong { font-size: clamp(1.89rem, 3.36vw, 2.52rem); }
+.primary-link.compact-primary-link .link-copy strong { font-size: clamp(1.512rem, 2.688vw, 2.016rem); }
 .primary-link .link-arrow { font-size: 1.15rem; }
 
 .jihai-mahjong {
@@ -296,7 +299,7 @@ a { color: inherit; }
 .white { --tab-color: #f4f3ec; color: var(--tab-color); }
 .cyan { --tab-color: #59dff2; color: var(--tab-color); }
 .twitcasting-blue { --tab-color: #4b96d4; color: var(--tab-color); }
-.transfer-game { --tab-color: #d89bff; color: var(--tab-color); }
+.transfer-game { --tab-color: #ff72b6; color: var(--tab-color); }
 .red { --tab-color: #ff626b; color: var(--tab-color); }
 .gray { --tab-color: #b9c1cb; color: var(--tab-color); }
 
@@ -363,7 +366,10 @@ a { color: inherit; }
   .link-arrow { display: none; }
   .link-copy strong { font-size: .9rem; }
   .primary-link { min-height: 102px; grid-template-columns: minmax(0, 1fr) 22px; gap: 8px; padding: 12px; }
+  .primary-link.rainbow-glow { min-height: 81.6px; }
+  .primary-link.compact-primary-link { min-height: 61.2px; padding: 11.5px 12px; }
   .primary-link .link-copy strong { font-size: 1.96rem; }
+  .primary-link.compact-primary-link .link-copy strong { font-size: 1.568rem; }
   .primary-link .link-arrow { display: block; }
   .secondary-links { grid-template-columns: repeat(4, minmax(125px, 1fr)); overflow-x: auto; padding: 3px 3px 8px; }
   .small-link { grid-template-columns: minmax(0, 1fr); }
@@ -374,7 +380,10 @@ a { color: inherit; }
   .mobile-break { display: initial; }
   .brand-subtitle { font-size: .78rem; }
   .primary-link { min-height: 88px; grid-template-columns: minmax(0, 1fr) 18px; padding: 10px; }
+  .primary-link.rainbow-glow { min-height: 70.4px; }
+  .primary-link.compact-primary-link { min-height: 52.8px; padding: 7.5px 10px; }
   .primary-link .link-copy strong { font-size: 1.68rem; }
+  .primary-link.compact-primary-link .link-copy strong { font-size: 1.344rem; }
   .secondary-links { grid-template-columns: repeat(4, minmax(112px, 1fr)); }
   .small-link { min-height: 50px; }
   .small-link .link-arrow { display: none; }
