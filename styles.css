@@ -296,6 +296,7 @@ a { color: inherit; }
 .white { --tab-color: #f4f3ec; color: var(--tab-color); }
 .cyan { --tab-color: #59dff2; color: var(--tab-color); }
 .twitcasting-blue { --tab-color: #4b96d4; color: var(--tab-color); }
+.transfer-game { --tab-color: #d89bff; color: var(--tab-color); }
 .red { --tab-color: #ff626b; color: var(--tab-color); }
 .gray { --tab-color: #b9c1cb; color: var(--tab-color); }
 
